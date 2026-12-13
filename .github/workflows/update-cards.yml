@@ -2,11 +2,13 @@ name: Update README cards
 
 on:
   schedule:
-    - cron: "0 0 * * *" # once a day
-  workflow_dispatch: # lets you run it from the Actions tab
+    - cron: "0 0 * * *"
+  workflow_dispatch:
   push:
     branches: [main, master]
-    paths: [".github/workflows/update-cards.yml"]
+    paths:
+      - ".github/workflows/update-cards.yml"
+      - "scripts/**"
 
 jobs:
   build:
@@ -17,21 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Stats card
-        uses: stats-organization/github-readme-stats-action@v2
+      - uses: actions/setup-node@v4
         with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&line_height=20&hide_border=true&border_radius=20&card_width=495&bg_color=222222&title_color=ffffff&text_color=b8b8b8&icon_color=ffffff&ring_color=ffffff&custom_title=Numbers
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: 22
+          cache: npm
 
-      - name: Languages card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&border_radius=20&card_width=495&bg_color=222222&title_color=ffffff&text_color=b8b8b8&custom_title=Languages
-          path: profile/langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Status card
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm ci
+          node scripts/build.mjs --live-only
 
       - name: Commit cards
         run: |
