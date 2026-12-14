@@ -17,6 +17,8 @@
 
 <p align="center"><a href="https://www.linkedin.com/in/kendall-maputi/"><img src="./assets/link-linkedin.svg" width="24%" alt="LinkedIn"></a> <a href="https://kendall-maputi.vercel.app"><img src="./assets/link-portfolio.svg" width="24%" alt="Portfolio"></a> <a href="mailto:kbmaputi@gmail.com"><img src="./assets/link-email.svg" width="24%" alt="Email: kbmaputi@gmail.com"></a> <a href="https://kendall-maputi.vercel.app/cv.pdf"><img src="./assets/link-cv.svg" width="24%" alt="CV"></a></p>
 
+<p align="center"><sub><a href="./GUIDE.md">Make your own version of this profile →</a></sub></p>
+
 ```text
 kbmaputi@gmail.com
 ```
